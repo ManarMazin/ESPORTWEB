@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gaming World</title>
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(to right, #282728eb, #3e3749);
+        color: #fff;
+        scroll-behavior: smooth;
+      }
+
+      /* Navbar */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #1f1c2b;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 20px;
+        z-index: 1000;
+        border-bottom: 1px solid #1b263b;
+      }
+
+      nav h1 {
+        font-size: clamp(16px, 2vw, 22px); /* يتغير مع حجم الشاشة */
+        letter-spacing: 1px;
+        color: #00b4d8;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: clamp(8px, 2vw, 20px); /* المسافة تتغير مع الشاشة */
+        flex-wrap: nowrap; /* تبقى بسطر واحد */
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #fff;
+        font-weight: 500;
+        font-size: clamp(12px, 1.8vw, 16px); /* يتغير تلقائياً */
+        white-space: nowrap; /* يمنع الانقسام */
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #00b4d8;
+      }
+
+      .hero-section {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        animation: changeBg 20s infinite linear;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+      }
+
+      .hero-section .overlay {
+        background: rgba(0, 0, 0, 0.5);
+        padding: 40px;
+        border-radius: 12px;
+      }
+
+      @keyframes changeBg {
+        0% {
+          background-image: url("img/esport1.jpg");
+        }
+        20% {
+          background-image: url("img/images2.jpg");
+        }
+        30% {
+          background-image: url("img/esports-teams.jpg");
+        }
+        40% {
+          background-image: url("img/call-of-duty.jpg");
+        }
+        50% {
+          background-image: url("img/CSGO.jpg");
+        }
+        75% {
+          background-image: url("img/League of Legends.jpg");
+        }
+        100% {
+          background-image: url("img/Fortnite.jpg");
+        }
+      }
+
+      /* Sections */
+      section {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      #home {
+        background: linear-gradient(135deg, #3e2945, #457b9d);
+      }
+
+      #games {
+        background: #dfdfdf;
+        color: #333;
+      }
+
+      #teams {
+        background: linear-gradient(135deg, #645768, #1b263b);
+      }
+
+      #tournaments {
+        background: #e9ecef;
+        color: #333;
+      }
+
+      #news {
+        background: #1f1c2b;
+      }
+
+      h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #00b4d8;
+      }
+
+      p {
+        font-size: 18px;
+        max-width: 800px;
+        margin: 10px auto 30px;
+      }
+
+      /* Cards Container 
+      .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.cards:last-child {
+  display: flex;
+  justify-content: center;
+}
+
+*/
+
+      .cards {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 20px;
+        max-width: 1100px;
+        width: 100%;
+      }
+
+      /* كل بطاقة */
+      .card {
+        background: linear-gradient(135deg, #1f1c2b, #2b2e4a);
+        color: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.35);
+        transition: transform 0.3s, box-shadow 0.3s;
+        text-align: center;
+        width: 100%;
+        max-width: 300px; /* يحدد عرض البطاقة */
+        padding-bottom: 15px;
+      }
+
+      .card:hover {
+        transform: translateY(-8px) scale(1.03);
+        box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: contain;
+        border-bottom: 2px solid #00b4d8;
+        border-radius: 14px 14px 0 0;
+      }
+
+      .card h3 {
+        padding: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #00b4d8;
+      }
+
+      /* الاستجابة للشاشات الصغيرة */
+      @media (max-width: 900px) {
+        .cards {
+          grid-template-columns: repeat(3, 1fr); /* صفين ببطاقتين */
+        }
+      }
+
+      @media (max-width: 600px) {
+        .cards {
+          grid-template-columns: 1fr; /* بطاقة واحدة بالصف */
+        }
+      }
+
+      /* Scroll To Top */
+      #scrollTopBtn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #77628c;
+        color: #fff;
+        border: none;
+        padding: 12px 16px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        display: none;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+      }
+
+      #scrollTopBtn:hover {
+        background: #0096c7;
+      }
+
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 2000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.8);
+      }
+
+      .modal-content {
+        background-color: #1f1c2b;
+        margin: 10% auto;
+        padding: 20px;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+        color: #fff;
+        text-align: center;
+        position: relative;
+      }
+
+      .modal-content h3 {
+        color: #00b4d8;
+        margin-bottom: 15px;
+      }
+
+      .modal-content p {
+        margin-bottom: 15px;
+      }
+
+      .modal-content a {
+        color: #00b4d8;
+        text-decoration: none;
+        margin: 0 5px;
+      }
+
+      .modal-content a:hover {
+        text-decoration: underline;
+        color: #90e0ef;
+      }
+
+      .close {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        font-size: 28px;
+        cursor: pointer;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav>
+      <h1>Gaming World</h1>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#games">Games</a></li>
+        <li><a href="#teams">Teams</a></li>
+        <li><a href="#tournaments">Tournaments</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#js-games">JS Games</a></li>
+      </ul>
+    </nav>
+
+    <!-- Home -->
+    <section id="home" class="hero-section" data-aos="fade-up">
+      <div class="overlay">
+        <h2>Welcome to Gaming World</h2>
+        <p>
+          Discover the most popular games, legendary teams, and world-class
+          tournaments in the eSports universe.
+        </p>
+      </div>
+    </section>
+
+    <!-- Games -->
+    <section id="games" data-aos="fade-right">
+      <h2>Popular Games</h2>
+      <div class="cards">
+        <!-- Fortnite -->
+        <div class="card" data-aos="zoom-in">
+          <img src="img/Fortnite.jpg" alt="Fortnite" />
+          <h3>Fortnite</h3>
+        </div>
+
+        <!-- Call of Duty -->
+        <div class="card" data-aos="zoom-in">
+          <img src="img/call-of-duty.jpg" alt="Call of Duty" />
+          <h3>Call of Duty</h3>
+        </div>
+
+        <!-- GTA V -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="200">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/en/a/a5/Grand_Theft_Auto_V.png"
+            alt="GTA V"
+          />
+          <h3>GTA V</h3>
+        </div>
+
+        <!-- Minecraft -->
+        <div class="card" data-aos="zoom-in">
+          <img src="img/Minecraft.jpg" alt="Minecraft" />
+          <h3>Minecraft</h3>
+        </div>
+
+        <!-- League of Legends -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="400">
+          <img src="img/League of Legends.jpg" alt="League of Legends" />
+          <h3>League of Legends</h3>
+        </div>
+
+        <!-- PUBG -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="500">
+          <img src="img/PUBG.jpg" alt="PUBG" />
+          <h3>PUBG</h3>
+        </div>
+
+        <!-- Valorant -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="600">
+          <img src="img/Valorant.jpg" alt="Valorant" />
+          <h3>Valorant</h3>
+        </div>
+
+        <!-- Dota 2 -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="700">
+          <img src="img/Dota2.jpg" alt="Dota 2" />
+          <h3>Dota 2</h3>
+        </div>
+
+        <!-- Apex Legends -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="800">
+          <img src="img/Apex.jpg" alt="Apex Legends" />
+          <h3>Apex Legends</h3>
+        </div>
+
+        <!-- CS:GO -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="900">
+          <img src="img/CSGO.jpg" alt="Counter-Strike: GO" />
+          <h3>CS:GO</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teams -->
+    <section id="teams" data-aos="fade-left">
+      <h2>Top Teams</h2>
+      <div class="cards">
+        <div
+          class="card"
+          data-aos="flip-left"
+          onclick="showTeamInfo('FaZe Clan')"
+        >
+          <img src="img/FaZe_Clan_2025_svg.svg.png" alt="FaZe Clan" />
+          <h3>FaZe Clan</h3>
+        </div>
+        <div
+          class="card"
+          data-aos="flip-left"
+          data-aos-delay="100"
+          onclick="showTeamInfo('Team Liquid')"
+        >
+          <img src="img/Team_Liquid_logo.svg.png" alt="Team Liquid" />
+          <h3>Team Liquid</h3>
+        </div>
+        <div
+          class="card"
+          data-aos="flip-left"
+          data-aos-delay="200"
+          onclick="showTeamInfo('NaVi')"
+        >
+          <img src="img/NAVI-Logo.svg.png" alt="NaVi" />
+          <h3>NaVi</h3>
+        </div>
+        <div
+          class="card"
+          data-aos="flip-left"
+          data-aos-delay="300"
+          onclick="showTeamInfo('G2 Esports')"
+        >
+          <img
+            src="img/Esports_organization_G2_Esports_logo.svg.png"
+            alt="G2 Esports"
+          />
+          <h3>G2 Esports</h3>
+        </div>
+        <div
+          class="card"
+          data-aos="flip-left"
+          data-aos-delay="400"
+          onclick="showTeamInfo('Cloud9')"
+        >
+          <img src="img/Cloud9_logo_c._2023.svg.png" alt="Cloud9" />
+          <h3>Cloud9</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div id="teamModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 id="teamName"></h3>
+        <p id="teamInfo"></p>
+        <div id="teamLinks"></div>
+      </div>
+    </div>
+
+    <!-- Tournaments -->
+    <section id="tournaments" data-aos="fade-up">
+      <h2>World Tournaments</h2>
+      <div class="cards">
+        <div class="card" data-aos="fade-up">
+          <h3>The International (Dota 2)</h3>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+          <h3>League of Legends Worlds</h3>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+          <h3>Fortnite World Cup</h3>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="300">
+          <h3>CS:GO Major Championships</h3>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="400">
+          <h3>PUBG Global Championship</h3>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="400">
+          <h3>StarCraft II</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section id="news" data-aos="fade-left">
+      <h2>Latest Gaming News</h2>
+      <div class="cards">
+        <div class="card" data-aos="zoom-in">
+          <h3>Fortnite Season Update</h3>
+          <p>Epic Games introduces new map and weapons for players.</p>
+        </div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="100">
+          <h3>LoL Worlds 2025</h3>
+          <p>G2 Esports dominates in the opening matches.</p>
+        </div>
+        <div class="card" data-aos="zoom-in" data-aos-delay="200">
+          <h3>CS:GO Major Results</h3>
+          <p>NaVi secures another championship title.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="js-games" data-aos="fade-up">
+      <h2>Interactive JavaScript Games</h2>
+      <div class="cards">
+        <!-- لعبة 1 -->
+        <div class="card" data-aos="zoom-in">
+          <h3>Memory Game</h3>
+          <p>A fun and interactive game made with JavaScript.</p>
+          <a href="memory.html" target="_blank">Play Now</a>
+        </div>
+
+        <!-- لعبة 2 -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="200">
+          <h3>GUESS Game</h3>
+          <p>Challenge your skills with this exciting JavaScript game.</p>
+          <a href="guess.html" target="_blank">Play Now</a>
+        </div>
+
+        <!-- لعبة 3 -->
+        <div class="card" data-aos="zoom-in" data-aos-delay="400">
+          <h3>OX Game</h3>
+          <p>Test your reflexes and strategy in this JS creation.</p>
+          <a href="ox.html" target="_blank">Play Now</a>
+        </div>
+      </div>
+      <br />
+      <br />
+      <p>by manar@2025</p>
+    </section>
+
+    <script src="gameModal.js"></script>
+    <!-- Scroll To Top Button -->
+    <button id="scrollTopBtn">↑</button>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({ duration: 1000, once: true });
+
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      window.onscroll = function () {
+        if (
+          document.body.scrollTop > 200 ||
+          document.documentElement.scrollTop > 200
+        ) {
+          scrollTopBtn.style.display = "block";
+        } else {
+          scrollTopBtn.style.display = "none";
+        }
+      };
+      scrollTopBtn.onclick = function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    </script>
+  </body>
+</html>

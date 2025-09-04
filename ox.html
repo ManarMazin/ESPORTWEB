@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tic Tac Toe</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #b1b2b3, #3c085c);
+    }
+
+    .game-container {
+      text-align: center;
+    }
+
+    h1 {
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, 100px);
+      grid-template-rows: repeat(3, 100px);
+      gap: 10px;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    .cell {
+      background: #f0f0f0;
+      border-radius: 15px;
+      font-size: 2.5rem;
+      font-weight: bold;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .cell:hover {
+      background: #d9f1ff;
+      transform: scale(1.05);
+    }
+
+    .cell.taken {
+      cursor: not-allowed;
+    }
+
+    .winner-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 30px 50px;
+      border-radius: 15px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      animation: popUp 0.5s forwards;
+      display: none;
+      z-index: 10;
+    }
+
+    @keyframes popUp {
+      from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+      }
+      to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    button {
+      padding: 15px 60px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #e66e19;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #0059cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Tic Tac Toe</h1>
+    <div class="board" id="board"></div>
+    <button onclick="restartGame()">Restart</button>
+  </div>
+
+  <div class="winner-message" id="winnerMessage"></div>
+
+  <script>
+    const board = document.getElementById("board");
+    const winnerMessage = document.getElementById("winnerMessage");
+    let currentPlayer = "X";
+    let cells = Array(9).fill(null);
+
+    function createBoard() {
+      board.innerHTML = "";
+      cells = Array(9).fill(null);
+      winnerMessage.style.display = "none";
+
+      for (let i = 0; i < 9; i++) {
+        const cell = document.createElement("div");
+        cell.classList.add("cell");
+        cell.addEventListener("click", () => makeMove(i, cell));
+        board.appendChild(cell);
+      }
+    }
+
+    function makeMove(i, cell) {
+      if (cells[i] || winnerMessage.style.display === "block") return;
+      cells[i] = currentPlayer;
+      cell.textContent = currentPlayer;
+      cell.classList.add("taken");
+
+      if (checkWinner()) {
+        showWinner(`${currentPlayer} Wins! 🎉`);
+      } else if (cells.every(cell => cell)) {
+        showWinner("It's a Draw! 🤝");
+      } else {
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+      }
+    }
+
+    function checkWinner() {
+      const winningCombos = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+      ];
+      return winningCombos.some(combo =>
+        combo.every(index => cells[index] === currentPlayer)
+      );
+    }
+
+    function showWinner(message) {
+      winnerMessage.textContent = message;
+      winnerMessage.style.display = "block";
+    }
+
+    function restartGame() {
+      currentPlayer = "X";
+      createBoard();
+    }
+
+    createBoard();
+  </script>
+</body>
+</html>
